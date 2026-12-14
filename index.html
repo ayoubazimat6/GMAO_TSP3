@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>GMAO TSP3 — Maintenance, Plan Weekly & Équipements</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">T3</div>
+        <div>
+          <strong>GMAO TSP3</strong>
+          <small>Maintenance & Plan Weekly</small>
+        </div>
+        <button class="mobile-close" id="closeMenu" aria-label="Fermer menu">×</button>
+      </div>
+
+      <nav id="mainNav" aria-label="Navigation principale">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ico">⌂</span>
+          <span>Tableau de bord / Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="weekly">
+          <span class="nav-ico">▤</span>
+          <span>Plan Weekly & Routines</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span class="nav-ico">◷</span>
+          <span>Tâches & Périodicité</span>
+        </button>
+        <button class="nav-item" data-view="checklists">
+          <span class="nav-ico">☑</span>
+          <span>Rondes & Checklists</span>
+        </button>
+        <button class="nav-item" data-view="workorders">
+          <span class="nav-ico">⚙</span>
+          <span>DI & Ordres de travail</span>
+        </button>
+        <button class="nav-item" data-view="assets">
+          <span class="nav-ico">▦</span>
+          <span>Équipements & Composants</span>
+        </button>
+        <button class="nav-item" data-view="operations">
+          <span class="nav-ico">🛡</span>
+          <span>Magasin, HSE & Étalonnage</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <span class="nav-ico">📊</span>
+          <span>Historique & KPI</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-ico">☰</span>
+          <span>Paramètres / Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="role-box">
+          <label for="roleSelect">Rôle actif / Active role</label>
+          <select id="roleSelect" class="field field-sm"></select>
+        </div>
+        <div class="status-line">
+          <span class="online-dot"></span>
+          <span>Hors ligne prêt · LocalStorage</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button id="openMenu" class="menu-toggle" aria-label="Ouvrir menu">☰</button>
+          <div class="crumb" id="viewTitle"></div>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-sm btn-outline" id="quickQrBtn" title="Scanner / Rechercher QR Équipement">⊞ QR</button>
+          <button class="btn btn-sm btn-amber" id="quickDiBtn" title="Nouvelle demande d'intervention">＋ DI</button>
+          <button class="btn btn-sm btn-primary" id="quickAdd" title="Créer un OT / Create WO">＋ OT</button>
+          <button class="user-chip" id="userChip" title="Profil utilisateur">
+            <span class="avatar-dot">AA</span>
+            <span id="userLabel">A. AZIMAT</span>
+          </button>
+        </div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="seed_data.js"></script>
+  <script src="user_data.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
